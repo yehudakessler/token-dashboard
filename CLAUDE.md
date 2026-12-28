@@ -20,17 +20,11 @@ Working codebase. The pre-migration baseline was 71 Python unit tests; the dual-
 
 ## Data source
 
-Claude Code writes JSONLs under `~/.claude/projects/`; Codex writes rollout JSONLs under `~/.codex/sessions/`. Claude scans are incremental by byte offset. Changed Codex rollouts are atomically reparsed. All logical IDs are source-prefixed.
+Claude Code writes JSONLs under `~/.claude/projects/`; Codex writes rollout JSONLs under `~/.codex/sessions/`. Claude scans are incremental by byte offset. Changed Codex rollouts are atomically reparsed.
 
 ## Conventions
 
-- **Fully local.** No telemetry, no remote calls for user data. Tests run offline.
-- **Stdlib only.** No `pip install`. If a new feature needs a third-party library, argue for it first — we're willing to pay ergonomics cost to keep install friction at zero.
-- **SQLite parameter binding always.** Any f-string in a SQL statement must interpolate only internal, caller-controlled values (column names, placeholder lists). User-reachable values go through `?`.
-- **Small files with clear responsibilities.** If a file grows past ~400 lines or accretes three distinct concerns, split it.
-- **Streaming-snapshot dedup.** Claude uses `(session_id, message_id)`; Codex counts each `last_token_usage` event once and does not add reasoning tokens to output a second time.
-- **Do not invent data.** Unknown Codex pricing and unproven Codex skill invocations remain unavailable.
-- **Preserve legacy history.** Never delete or overwrite `~/.claude/token-dashboard.db`.
+Follow [AGENTS.md](AGENTS.md) for data integrity, storage, privacy, dependencies and testing. Around 400 lines, or when a module has several jobs, review whether splitting it would make responsibilities clearer.
 
 ## Customizing
 

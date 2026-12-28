@@ -6,18 +6,20 @@ Platform-neutral guidance for any coding agent working in this repository.
 
 This local, stdlib-only dashboard combines Claude Code and Codex usage. It must preserve old Claude history, keep sources distinguishable, and never invent unavailable Codex price or skill data.
 
+Keep user data local, with no telemetry or remote calls. Run tests offline. Discuss the tradeoff before introducing a third-party dependency.
+
 ## Safety
 
 - Never modify or delete source logs under `~/.claude/` or `~/.codex/`.
 - Never overwrite or delete the legacy backup `~/.claude/token-dashboard.db`.
 - The combined database belongs under `~/.token-dashboard/`.
-- Use SQLite parameter binding for user-reachable values.
+- Bind user-reachable values with SQLite parameters. Interpolate only internal column names and placeholder lists.
 - Keep the server bound to `127.0.0.1` by default.
 
 ## Data rules
 
 - Prefix logical IDs with `claude:` or `codex:` and store `source` metadata.
-- Claude scanning keeps streaming-snapshot deduplication.
+- Claude scanning deduplicates streaming snapshots by `(session_id, message_id)`.
 - Codex prompts come from visible `event_msg.user_message` events.
 - Codex usage counts every `last_token_usage` event once, including aborted work.
 - Codex fresh input is `input_tokens - cached_input_tokens`.
